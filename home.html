@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudySync - Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="home-page">
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <span class="logo-icon-large">📚</span>
+                </div>
+                <span class="sidebar-title">StudySync</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-section="dashboard">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-section="goals">
+                    <span class="nav-icon">🎯</span>
+                    <span class="nav-text">Goals</span>
+                </a>
+                <a href="#" class="nav-item" data-section="checkin">
+                    <span class="nav-icon">✅</span>
+                    <span class="nav-text">Check-in</span>
+                </a>
+                <a href="#" class="nav-item" data-section="studygroup">
+                    <span class="nav-icon">👥</span>
+                    <span class="nav-text">Study Group</span>
+                </a>
+                <a href="#" class="nav-item" data-section="leaderboard">
+                    <span class="nav-icon">🏆</span>
+                    <span class="nav-text">Leaderboard</span>
+                </a>
+                <a href="#" class="nav-item" data-section="analytics">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">Analytics</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button id="logoutBtn" class="btn-logout">
+                    <span>🚪</span> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <div class="content-header">
+                <div class="header-left">
+                    <h2 id="sectionTitle">Dashboard</h2>
+                </div>
+                <div class="header-right">
+                    <div class="user-info">
+                        <span id="userName" class="user-name">User</span>
+                        <div class="user-avatar">👤</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="content-area">
+
+                <!-- DASHBOARD SECTION -->
+                <section id="dashboard" class="content-section active">
+                    <div class="welcome-card glass-effect">
+                        <div class="welcome-content">
+                            <h3>Welcome back, <span id="welcomeName">User</span>! 👋</h3>
+                            <p id="motivationText">Time to crush your goals today!</p>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <!-- Streak Card -->
+                        <div class="stat-card glass-effect">
+                            <div class="stat-icon">🔥</div>
+                            <div class="stat-content">
+                                <div class="stat-label">Current Streak</div>
+                                <div class="stat-value" id="streakValue">0</div>
+                                <div class="stat-subtext">days</div>
+                            </div>
+                        </div>
+
+                        <!-- Points Card -->
+                        <div class="stat-card glass-effect">
+                            <div class="stat-icon">⭐</div>
+                            <div class="stat-content">
+                                <div class="stat-label">Total Points</div>
+                                <div class="stat-value" id="pointsValue">0</div>
+                                <div class="stat-subtext">earned</div>
+                            </div>
+                        </div>
+
+                        <!-- Goals Card -->
+                        <div class="stat-card glass-effect">
+                            <div class="stat-icon">🎯</div>
+                            <div class="stat-content">
+                                <div class="stat-label">Today's Goals</div>
+                                <div class="stat-value" id="todayGoalsValue">0</div>
+                                <div class="stat-subtext">tasks</div>
+                            </div>
+                        </div>
+
+                        <!-- Completion Card -->
+                        <div class="stat-card glass-effect">
+                            <div class="stat-icon">✨</div>
+                            <div class="stat-content">
+                                <div class="stat-label">Completion</div>
+                                <div class="stat-value" id="completionValue">0%</div>
+                                <div class="stat-subtext">today</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Goals Progress -->
+                    <div class="progress-section glass-effect">
+                        <div class="progress-header">
+                            <h3>Today's Goal Progress</h3>
+                            <span class="progress-text"><span id="completedGoalsCount">0</span>/<span id="totalGoalsCount">0</span></span>
+                        </div>
+                        <div class="progress-bar large">
+                            <div class="progress-fill" id="dashboardProgressFill"></div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="activity-section">
+                        <h3>Your Goals</h3>
+                        <div id="dashboardGoalsList" class="goals-list">
+                            <div class="empty-state">
+                                <span class="empty-icon">📝</span>
+                                <p>No goals yet. Create your first goal!</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- GOALS SECTION -->
+                <section id="goals" class="content-section">
+                    <div class="goals-header">
+                        <h2>Manage Your Goals</h2>
+                    </div>
+
+                    <div class="add-goal-card glass-effect">
+                        <form id="addGoalForm" class="add-goal-form">
+                            <input type="text" id="goalInput" placeholder="What do you want to achieve?" required>
+                            <button type="submit" class="btn btn-primary">
+                                <span>+</span> Add Goal
+                            </button>
+                        </form>
+                    </div>
+
+                    <div id="goalsList" class="goals-list">
+                        <div class="empty-state">
+                            <span class="empty-icon">🎯</span>
+                            <p>No goals yet. Start by adding your first goal!</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- DAILY CHECK-IN SECTION -->
+                <section id="checkin" class="content-section">
+                    <div class="checkin-container glass-effect">
+                        <div class="checkin-header">
+                            <span class="checkin-emoji">📚</span>
+                            <h2>Daily Study Check-in</h2>
+                        </div>
+
+                        <p class="checkin-description">Maintain your streak by checking in every day!</p>
+
+                        <div class="checkin-status">
+                            <div class="status-item">
+                                <span class="status-label">Today's Status:</span>
+                                <span id="checkinStatus" class="status-value">Not checked in</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-label">Current Streak:</span>
+                                <span id="checkinStreakValue" class="status-value">0 days</span>
+                            </div>
+                        </div>
+
+                        <button id="checkinBtn" class="btn btn-primary btn-large">
+                            ✅ Did You Study Today?
+                        </button>
+
+                        <div class="checkin-benefits">
+                            <h3>Benefits:</h3>
+                            <ul>
+                                <li>🔥 +1 day to your streak</li>
+                                <li>⭐ +5 points</li>
+                                <li>🎖️ Unlock badges</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- STUDY GROUP SECTION -->
+                <section id="studygroup" class="content-section">
+                    <div class="studygroup-container">
+                        <h2>Study Group Chat</h2>
+
+                        <div class="chat-box glass-effect">
+                            <div id="chatMessages" class="chat-messages">
+                                <div class="empty-state">
+                                    <span class="empty-icon">💬</span>
+                                    <p>No messages yet. Start the conversation!</p>
+                                </div>
+                            </div>
+
+                            <form id="chatForm" class="chat-input-form">
+                                <input type="text" id="chatInput" placeholder="Type your message..." required>
+                                <button type="submit" class="btn btn-small">Send</button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- LEADERBOARD SECTION -->
+                <section id="leaderboard" class="content-section">
+                    <div class="leaderboard-container">
+                        <h2>Leaderboard</h2>
+
+                        <div class="user-rank glass-effect">
+                            <div class="rank-header">Your Rank</div>
+                            <div class="rank-content">
+                                <span class="rank-position">#1</span>
+                                <div class="rank-info">
+                                    <span class="rank-name" id="leaderboardName">You</span>
+                                    <span class="rank-points" id="leaderboardPoints">0 points</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="badges-section">
+                            <h3>Unlocked Badges</h3>
+                            <div id="badgesList" class="badges-grid">
+                                <div class="empty-state">
+                                    <p>Keep studying to unlock badges!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ANALYTICS SECTION -->
+                <section id="analytics" class="content-section">
+                    <div class="analytics-container">
+                        <h2>Your Statistics</h2>
+
+                        <div class="analytics-grid">
+                            <div class="analytics-card glass-effect">
+                                <h3>Goals Overview</h3>
+                                <div class="analytics-content">
+                                    <div class="analytics-item">
+                                        <span class="analytics-label">Total Goals:</span>
+                                        <span class="analytics-stat" id="analyticsTotalGoals">0</span>
+                                    </div>
+                                    <div class="analytics-item">
+                                        <span class="analytics-label">Completed:</span>
+                                        <span class="analytics-stat" id="analyticsCompletedGoals">0</span>
+                                    </div>
+                                    <div class="analytics-item">
+                                        <span class="analytics-label">Completion Rate:</span>
+                                        <span class="analytics-stat" id="analyticsCompletionRate">0%</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="analytics-card glass-effect">
+                                <h3>Streak & Points</h3>
+                                <div class="analytics-content">
+                                    <div class="analytics-item">
+                                        <span class="analytics-label">Current Streak:</span>
+                                        <span class="analytics-stat" id="analyticsStreak">0</span>
+                                    </div>
+                                    <div class="analytics-item">
+                                        <span class="analytics-label">Total Points:</span>
+                                        <span class="analytics-stat" id="analyticsTotalPoints">0</span>
+                                    </div>
+                                    <div class="analytics-item">
+                                        <span class="analytics-label">Check-ins:</span>
+                                        <span class="analytics-stat" id="analyticsCheckins">0</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/home.js"></script>
+    <script src="js/goals.js"></script>
+    <script src="js/streak.js"></script>
+    <script src="js/analytics.js"></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudySync - Get Started</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="onboarding-page">
+    <div class="onboarding-container">
+        <!-- Background Gradient -->
+        <div class="gradient-bg"></div>
+
+        <!-- Main Card -->
+        <div class="onboarding-card">
+            <div class="onboarding-header">
+                <div class="logo">
+                    <div class="logo-icon">📚</div>
+                    <h1>StudySync</h1>
+                </div>
+                <p class="tagline">Master Your Study Goals</p>
+            </div>
+
+            <!-- Progress Indicator -->
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <span class="step-counter"><span id="currentStep">1</span>/6</span>
+            </div>
+
+            <!-- Form Steps -->
+            <form id="onboardingForm" class="onboarding-form">
+                
+                <!-- Step 1: Name -->
+                <div class="form-step active" data-step="1">
+                    <h2>What's your name?</h2>
+                    <div class="form-group">
+                        <input type="text" id="name" placeholder="Enter your full name" required>
+                        <span class="input-focus-line"></span>
+                    </div>
+                </div>
+
+                <!-- Step 2: Year -->
+                <div class="form-step" data-step="2">
+                    <h2>What year are you in?</h2>
+                    <div class="form-group">
+                        <select id="year" required>
+                            <option value="">Select your year</option>
+                            <option value="1st Year">1st Year</option>
+                            <option value="2nd Year">2nd Year</option>
+                            <option value="3rd Year">3rd Year</option>
+                            <option value="4th Year">4th Year</option>
+                        </select>
+                        <span class="input-focus-line"></span>
+                    </div>
+                </div>
+
+                <!-- Step 3: Branch -->
+                <div class="form-step" data-step="3">
+                    <h2>What's your branch?</h2>
+                    <div class="form-group">
+                        <select id="branch" required>
+                            <option value="">Select your branch</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Mechanical Engineering">Mechanical Engineering</option>
+                            <option value="Civil Engineering">Civil Engineering</option>
+                            <option value="Electrical Engineering">Electrical Engineering</option>
+                            <option value="Electronics Engineering">Electronics Engineering</option>
+                            <option value="Chemical Engineering">Chemical Engineering</option>
+                            <option value="Biotechnology">Biotechnology</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <span class="input-focus-line"></span>
+                    </div>
+                </div>
+
+                <!-- Step 4: Subjects -->
+                <div class="form-step" data-step="4">
+                    <h2>Your main subjects?</h2>
+                    <p class="step-description">Enter comma-separated subject names</p>
+                    <div class="form-group">
+                        <textarea id="subjects" placeholder="e.g., Mathematics, Physics, Chemistry" required></textarea>
+                        <span class="input-focus-line"></span>
+                    </div>
+                </div>
+
+                <!-- Step 5: Study Time -->
+                <div class="form-step" data-step="5">
+                    <h2>Preferred study time?</h2>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="studyTime" value="Early Morning (5-8 AM)" required>
+                            <span class="radio-label">Early Morning (5-8 AM)</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="studyTime" value="Morning (8-12 PM)">
+                            <span class="radio-label">Morning (8-12 PM)</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="studyTime" value="Afternoon (12-5 PM)">
+                            <span class="radio-label">Afternoon (12-5 PM)</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="studyTime" value="Evening (5-9 PM)">
+                            <span class="radio-label">Evening (5-9 PM)</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="studyTime" value="Night (9 PM+)">
+                            <span class="radio-label">Night (9 PM+)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Step 6: Commitment -->
+                <div class="form-step" data-step="6">
+                    <h2>Your commitment level?</h2>
+                    <div class="commitment-cards">
+                        <label class="commitment-card">
+                            <input type="radio" name="commitment" value="Casual (1-2 hours/day)" required>
+                            <div class="commitment-content">
+                                <span class="commitment-emoji">🌱</span>
+                                <span class="commitment-title">Casual</span>
+                                <span class="commitment-desc">1-2 hours/day</span>
+                            </div>
+                        </label>
+                        <label class="commitment-card">
+                            <input type="radio" name="commitment" value="Moderate (2-4 hours/day)">
+                            <div class="commitment-content">
+                                <span class="commitment-emoji">🔥</span>
+                                <span class="commitment-title">Moderate</span>
+                                <span class="commitment-desc">2-4 hours/day</span>
+                            </div>
+                        </label>
+                        <label class="commitment-card">
+                            <input type="radio" name="commitment" value="Intense (4+ hours/day)">
+                            <div class="commitment-content">
+                                <span class="commitment-emoji">⚡</span>
+                                <span class="commitment-title">Intense</span>
+                                <span class="commitment-desc">4+ hours/day</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+            </form>
+
+            <!-- Buttons -->
+            <div class="button-group">
+                <button type="button" id="prevBtn" class="btn btn-secondary" style="display: none;">Back</button>
+                <button type="button" id="nextBtn" class="btn btn-primary">Next</button>
+            </div>
+
+            <!-- Error Message -->
+            <div id="errorMessage" class="error-message"></div>
+        </div>
+    </div>
+
+    <script src="js/onboarding.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudySync - Login</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <!-- Animated Background -->
+        <div class="gradient-bg"></div>
+        <div class="animated-orbs">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+        </div>
+
+        <!-- Login Card -->
+        <div class="login-card glass-effect">
+            <div class="login-header">
+                <div class="logo-small">
+                    <span class="logo-icon">📚</span>
+                </div>
+                <h1>Welcome Back</h1>
+                <p>Enter your name to continue</p>
+            </div>
+
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <input type="text" id="loginName" placeholder="Enter your name" required autofocus>
+                    <span class="input-focus-line"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-login">
+                    <span>Continue</span>
+                    <span class="btn-arrow">→</span>
+                </button>
+
+                <div id="errorMessage" class="error-message"></div>
+            </form>
+
+            <div class="login-footer">
+                <p>Don't have an account? <a href="index.html">Get started here</a></p>
+            </div>
+        </div>
+
+        <!-- Decorative Elements -->
+        <div class="login-decoration">
+            <div class="decoration-line"></div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>
